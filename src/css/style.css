@@ -265,7 +265,9 @@ body.dark .page-intro {
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* minmax(0, ...) not 1fr: WebKit feeds the aspect-ratio + flex:1 thumbnail's
+     height back into its min-content width, growing the tracks without bound */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-flow: dense;
   gap: 1rem;
 }
@@ -276,6 +278,7 @@ body.dark .page-intro {
   transition: transform 0.2s;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .project-card:hover {
@@ -1063,7 +1066,7 @@ body.dark .dark-mode-toggle:hover {
 /* Responsive - Tablet */
 @media (max-width: 768px) {
   .project-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .project-card.wide {
@@ -1133,7 +1136,7 @@ body.dark .dark-mode-toggle:hover {
   }
 
   .project-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .video-grid,
