@@ -19,8 +19,10 @@
   its FrameRate embed through `src/_data/framerate.json` (Vimeo ID to
   FrameRate UUID). An ID missing from that file still embeds from Vimeo; Blend
   and Detached do this on purpose because they live on other people's Vimeo
-  accounts. Square or portrait players need `videoAspectRatio` (and usually
-  `videoMaxWidth`), or FrameRate letterboxes them.
+  accounts. Videos uploaded straight to FrameRate (no Vimeo ID) put the
+  FrameRate UUID in `video` directly (e.g. Marbling). Square or portrait
+  players need `videoAspectRatio` (and usually `videoMaxWidth`), or FrameRate
+  letterboxes them.
 - **CSS.** Edit `src/css/style.css` only. The build writes
   `css/style.min.css` from it (clean-css, `eleventy.after` hook). There is no
   committed min file.

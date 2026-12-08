@@ -8,12 +8,15 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });
 
   // Builds a video iframe src from a Vimeo ID. Videos migrated to FrameRate
-  // (listed in src/_data/framerate.json) use the FrameRate player; anything
-  // else keeps its original Vimeo embed.
+  // (listed in src/_data/framerate.json) use the FrameRate player, as does a
+  // FrameRate UUID given directly; anything else keeps its Vimeo embed.
   const framerateIds = require("./src/_data/framerate.json");
   eleventyConfig.addFilter("videoSrc", function (id, opts = {}) {
     const color = opts.color ? String(opts.color).replace(/^#/, "") : "";
-    const fr = framerateIds[String(id)];
+    // A FrameRate UUID (uploaded straight to FrameRate, never on Vimeo) is
+    // used as is.
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id));
+    const fr = isUuid ? String(id) : framerateIds[String(id)];
     if (fr) {
       const p = [];
       if (opts.autoplay) p.push("autoplay=1", "muted=1");
