@@ -3,6 +3,9 @@ title: Noodles
 thumbnail: /images/noodles.jpg
 thumbnailPosition: bottom
 wide: true
+# Single card on Featured so its grid fills complete rows.
+narrowOn:
+  - featured
 pages:
   - featured
   - play

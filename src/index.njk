@@ -9,7 +9,7 @@ activeNav: featured
     {%- for slug in projectOrder %}
     {%- for project in collections.projects %}
     {%- if project.fileSlug == slug %}
-    <a href="{{ project.url | url }}" class="project-card{% if project.data.wide %} wide{% endif %}">
+    <a href="{{ project.url | url }}" class="project-card{% if project.data.wide and not ("featured" in (project.data.narrowOn or [])) %} wide{% endif %}">
       <div class="project-image-wrap">
       {% if project.data.thumbnail %}
       <img class="project-image" src="{{ project.data.thumbnail | url }}" alt="{{ project.data.title }}" loading="lazy" decoding="async" sizes="(max-width: 480px) 100vw, 50vw"{% if project.data.thumbnailPosition or project.data.thumbnailScale or project.data.thumbnailOrigin %} style="{% if project.data.thumbnailPosition %}object-position: {{ project.data.thumbnailPosition }};{% endif %}{% if project.data.thumbnailScale %}transform: scale({{ project.data.thumbnailScale }});{% endif %}{% if project.data.thumbnailOrigin %}transform-origin: {{ project.data.thumbnailOrigin }};{% endif %}"{% endif %}>
